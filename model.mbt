@@ -55,7 +55,7 @@ pub(all) struct Layer {
 pub(all) struct Span {
   from_mm : Int32
   to_mm : Int32
-  layers : Array[Layer]
+  layers : ReadOnlyArray[Layer]
 }
 
 ///|
