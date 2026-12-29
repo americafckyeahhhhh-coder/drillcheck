@@ -1,0 +1,50 @@
+name: Test drillcheck
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Install the stable MoonBit toolchain
+        run: |
+          curl --fail --silent --show-error --location --retry 3 https://cli.moonbitlang.com/install/unix.sh -o "$RUNNER_TEMP/moon-install.sh"
+          bash "$RUNNER_TEMP/moon-install.sh"
+          echo "$HOME/.moon/bin" >> "$GITHUB_PATH"
+      - name: Check sources and public interfaces
+        run: |
+          moon version --all
+          moon update
+          moon fmt --check
+          moon check --deny-warn
+          moon info
+          git diff --exit-code
+      - name: Build, test and run the example
+        run: |
+          moon build --release --deny-warn
+          moon test
+          moon test --target wasm
+          moon test --target native
+          moon run examples | tee "$RUNNER_TEMP/example.txt"
+          grep -F 'clear=2300 gap=200 overlap=500 mm' "$RUNNER_TEMP/example.txt"
+      - name: Exercise compiled JS and file input
+        run: |
+          moon build --release --target js --deny-warn
+          moon test --target js
+          node --test scripts/*.test.mjs
+          moon package --list

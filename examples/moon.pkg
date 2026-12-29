@@ -1,0 +1,5 @@
+import {
+  "americafckyeahhhhh-coder/drillcheck" @dc,
+}
+
+pkgtype(kind: "executable")
