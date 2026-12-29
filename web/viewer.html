@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Drillcheck · 钻孔区间质检</title>
+<style>/* CSS */</style>
+<header>
+  <div class="frame bar">
+    <div class="brand">
+      <svg viewBox="0 0 40 40" width="37" height="37" aria-hidden="true">
+        <path fill="#f5c46a" d="M2 10 21 2 38 10 19 18Z"/>
+        <path fill="#73cfb6" d="m2 15 17 8 19-8v6l-19 8-17-8Z"/>
+        <path fill="#eaf4ee" d="m2 26 17 8 19-8v5l-19 8-17-8Z"/>
+      </svg>
+      <b>Drillcheck</b><span>钻孔区间质检</span>
+    </div>
+    <div class="privacy">本机处理 · 无需联网</div>
+  </div>
+</header>
+<main class="frame">
+  <div class="toolbar">
+    <div class="file">
+      <h1 id="fileName">模拟编录表</h1>
+      <div class="sub" id="counts" role="status"></div>
+    </div>
+    <div class="actions">
+      <button id="sampleData">恢复示例</button>
+      <button id="edit">查看与编辑</button>
+      <button id="save" disabled>导出 JSON</button>
+      <input type="file" id="pick" accept=".csv,text/csv" hidden>
+      <button id="open" class="solid"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m5 8 5-5 5 5M10 3v11M3 12v5h14v-5"/></svg>导入 CSV</button>
+    </div>
+  </div>
+  <section id="faults" class="panel" hidden>
+    <h2>请先修正输入</h2><p>本次未生成报告。若显示了行号，可点击定位到原文。</p>
+    <div id="errorRows"></div>
+  </section>
+  <div class="workspace" id="workspace" hidden>
+    <section class="panel profile">
+      <div class="caption"><h2>全孔剖面</h2><select id="holes" aria-label="选择钻孔"></select></div>
+      <div class="loghead"><span>沿孔深度 / m</span><span id="depth"></span></div>
+      <div id="log" role="img" aria-label="全孔岩层与选区"></div>
+      <div class="logfoot"><span id="holeState"></span><button id="full" class="plain">查看全孔 →</button></div>
+    </section>
+    <section class="panel detail">
+      <div class="caption"><h2>区间复核</h2><select id="windows" aria-label="选择全孔或样品"></select></div>
+      <div class="focus">
+        <div class="range"><h3 id="range"></h3><span id="state"></span></div>
+        <div class="sub" id="length"></div>
+        <div id="ribbon" aria-hidden="true" title="三类覆盖长度占比 · 具体位置见剖面和逐段明细"></div>
+        <div class="metrics" aria-live="polite">
+          <div><span class="dot clear">单层覆盖</span><strong id="clear"></strong></div>
+          <div><span class="dot gap">缺层</span><strong id="gap"></strong></div>
+          <div><span class="dot overlap">重叠</span><strong id="overlap"></strong></div>
+        </div>
+      </div>
+      <div class="caption minor"><h3>逐段核对</h3><span class="sub">点行号查看原文</span></div>
+      <div class="tablebox" tabindex="0" aria-label="分段明细">
+        <table><thead><tr><th>起止深度 / m</th><th>长度 / m</th><th>分层记录</th><th>原始行</th></tr></thead>
+        <tbody id="parts"></tbody></table>
+      </div>
+      <button id="more" hidden>继续显示</button>
+      <p class="note">重叠段只计一次。缺层与重叠都需要回查原始编录，不自动分配岩性。</p>
+    </section>
+  </div>
+  <footer><span>沿孔深度按毫米精确计算 · 区间含起点，不含终点</span><span>Drillcheck &nbsp;/&nbsp; MoonBit</span></footer>
+  <noscript>请在启用 JavaScript 的浏览器中打开本地文件。</noscript>
+</main>
+<dialog id="editor" aria-labelledby="editorTitle">
+  <div class="caption"><h2 id="editorTitle">编录数据</h2><button class="plain" id="close">关闭</button></div>
+  <div class="editorcontent">
+    <p>粘贴 UTF-8 逗号分隔数据，首行为表头。深度单位为米，最多三位小数。类别可填分层或取样。</p>
+    <code>孔号,终孔深度,类别,名称,起深,止深</code>
+    <textarea id="data" aria-label="CSV 原文" wrap="off" translate="no" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+    <div class="editorfoot"><span class="sub" id="editorHint"></span><button id="apply" class="solid">应用并校验</button></div>
+  </div>
+</dialog>
+<details class="frame legal"><summary>开源许可与依赖说明</summary><pre><!-- LICENSES --></pre></details>
+<script>
+"use strict";
+const auditCSV = (function(exports) {
+/* MOON */
+return exports.analyze;
+})({});
+const sampleCSV = /* FIXTURE */ "";
+/* APP */
+</script>
+</html>

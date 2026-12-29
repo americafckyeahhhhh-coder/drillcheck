@@ -47,4 +47,6 @@ jobs:
           moon build --release --target js --deny-warn
           moon test --target js
           node --test scripts/*.test.mjs
+          node --check web/viewer.js
+          node scripts/build-demo.mjs
           moon package --list
