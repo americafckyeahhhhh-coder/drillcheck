@@ -1,0 +1,92 @@
+// Generated file, DON'T EDIT IT
+package "americafckyeahhhhh-coder/drillcheck"
+
+import {
+  "moonbitlang/core/json",
+}
+
+// Values
+pub const MAX_MM : Int32 = 999999999
+
+pub fn audit(Array[Interval], work_limit? : Int32) -> Result[Array[HoleReport], Array[Problem]]
+
+pub fn audit_csv(String, work_limit? : Int32) -> Result[Array[HoleReport], Array[Problem]]
+
+pub fn metres_to_mm(String) -> Int32?
+
+pub fn mm_to_metres(Int32) -> String?
+
+pub fn parse_csv(String) -> Result[Array[Interval], Array[Problem]]
+
+pub fn validate(Array[Interval]) -> Array[Problem]
+
+// Errors
+
+// Types and methods
+#derive(Eq, @json.ToJson)
+pub(all) struct Assignment {
+  line : Int32
+  label : String
+  from_mm : Int32
+  to_mm : Int32
+  coverage : Coverage
+  parts : Array[Span]
+}
+
+#derive(Eq, @json.ToJson)
+pub(all) struct Coverage {
+  clear_mm : Int32
+  gap_mm : Int32
+  overlap_mm : Int32
+}
+
+#derive(Eq, @json.ToJson)
+pub(all) struct HoleReport {
+  hole : String
+  depth_mm : Int32
+  coverage : Coverage
+  spans : Array[Span]
+  samples : Array[Assignment]
+}
+
+#derive(Eq)
+pub(all) struct Interval {
+  line : Int32
+  hole : String
+  depth_mm : Int32
+  kind : Kind
+  label : String
+  from_mm : Int32
+  to_mm : Int32
+}
+
+#derive(Eq)
+pub(all) enum Kind {
+  Rock
+  Sample
+}
+
+#derive(Eq, @json.ToJson)
+pub(all) struct Layer {
+  line : Int32
+  label : String
+}
+
+#derive(Eq, @json.ToJson)
+pub(all) struct Problem {
+  code : String
+  line : Int32
+  field : String
+  other_line : Int32?
+}
+
+#derive(Eq, @json.ToJson)
+pub(all) struct Span {
+  from_mm : Int32
+  to_mm : Int32
+  layers : ReadOnlyArray[Layer]
+}
+
+// Type aliases
+
+// Traits
