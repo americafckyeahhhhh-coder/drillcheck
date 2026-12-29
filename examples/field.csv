@@ -1,0 +1,10 @@
+hole,depth_m,kind,label,from_m,to_m
+ZK01,10,rock,粉质黏土,0,3
+ZK01,10,rock,砂岩,3,7
+ZK01,10,rock,泥岩,6.5,8
+ZK01,10,rock,砂岩,8.2,10
+ZK01,10,sample,S01,2.5,4
+ZK01,10,sample,S02,6,9
+ZK02,5,rock,细砂,2,5
+ZK02,5,rock,砾石,0,2
+ZK02,5,sample,S01,2,3.25
