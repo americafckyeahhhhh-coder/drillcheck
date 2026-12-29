@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 246" width="960" height="246" role="img" aria-labelledby="title desc">
+  <title id="title">ZK01 取样 S02 的三米样长</title>
+  <desc id="desc">6 至 9 米，依次为砂岩 0.5 米，重叠 0.5 米，泥岩 1 米，缺层 0.2 米，砂岩 0.8 米。分段宽度与样长成正比。</desc>
+  <defs>
+    <pattern id="overlap" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="10" height="10" fill="#a84229"/>
+      <rect width="3" height="10" fill="#bd5c42"/>
+    </pattern>
+    <pattern id="gap" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <rect width="10" height="10" fill="#f7d596"/>
+      <rect width="3" height="10" fill="#edc073"/>
+    </pattern>
+    <style>
+      text{font-family:'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif}
+      .depth{font:15px Consolas,monospace;fill:#46615e}
+      .value{font-size:16px;font-weight:600;fill:#153a38}
+      .label{font-size:18px;font-weight:600;fill:#fff}
+    </style>
+  </defs>
+  <rect width="960" height="246" rx="14" fill="#f1f6f3"/>
+  <text x="45" y="42" font-size="24" font-weight="700" fill="#143b38">ZK01　/　S02</text>
+  <text x="915" y="42" text-anchor="end" font-size="16" fill="#345754">第 7 行　·　样长 3.000 m</text>
+  <g text-anchor="middle">
+    <g class="depth">
+      <text x="45" y="81">6.000</text><text x="190" y="81">6.500</text>
+      <text x="335" y="81">7.000</text><text x="625" y="81">8.000</text>
+      <text x="683" y="81">8.200</text><text x="915" y="81">9.000</text>
+    </g>
+    <rect x="45" y="93" width="145" height="52" fill="#26796b"/>
+    <rect x="190" y="93" width="145" height="52" fill="url(#overlap)"/>
+    <rect x="335" y="93" width="290" height="52" fill="#436473"/>
+    <rect x="625" y="93" width="58" height="52" fill="url(#gap)"/>
+    <rect x="683" y="93" width="232" height="52" fill="#26796b"/>
+    <g class="label">
+      <text x="117.5" y="126">砂岩</text><text x="262.5" y="126">重叠</text>
+      <text x="480" y="126">泥岩</text><text x="654" y="126" fill="#523c10">缺层</text>
+      <text x="799" y="126">砂岩</text>
+    </g>
+    <g class="depth">
+      <text x="117.5" y="169">#3</text><text x="262.5" y="169">#3 + #4</text>
+      <text x="480" y="169">#4</text><text x="654" y="169">—</text>
+      <text x="799" y="169">#5</text>
+    </g>
+  </g>
+  <path d="M45 188H915" stroke="#c3d6ce"/>
+  <text class="value" x="45" y="222">单层覆盖　2.300 m</text>
+  <text class="value" x="480" y="222" text-anchor="middle">缺层　0.200 m</text>
+  <text class="value" x="915" y="222" text-anchor="end">重叠　0.500 m</text>
+</svg>
