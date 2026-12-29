@@ -1,0 +1,10 @@
+import {
+  "americafckyeahhhhh-coder/drillcheck" @dc,
+  "moonbitlang/core/json",
+}
+
+pkgtype(kind: "foreign_library")
+
+options(
+  link: { "js": { "format": "cjs" } },
+)

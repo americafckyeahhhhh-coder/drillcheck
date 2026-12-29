@@ -1,0 +1,5 @@
+hole,depth_m,kind,label,from_m,to_m
+B,3,rock,sand,0,3
+B,3,sample,S1,0,1
+B,3,sample,S1,1,2
+B,3,sample,S2,2,3.001
